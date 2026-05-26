@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 
 function App() {
   const [task, setTask] = useState("");
-  const [filter,setFilter]=useState("all");
+  const [filter, setFilter] = useState("all");
   const [tasks, setTasks] = useState(() => {
     const savedTasks = localStorage.getItem("tasks");
 
@@ -45,13 +45,17 @@ function App() {
     );
   }, [tasks]);
 
-  const filteredTasks=tasks.filter((item)=>{
-    if(filter==="active")
-    return !item.completed;
-    if(filter==="completed")
-    return item.completed;
+  const filteredTasks = tasks.filter((item) => {
+    if (filter === "active") return !item.completed;
+    if (filter === "completed") return item.completed;
     return true;
   });
+
+  function clearCompleted() {
+    const activeTasks = tasks.filter((item) => !item.completed);
+
+    setTasks(activeTasks);
+  }
 
   return (
     <div className="min-h-screen bg-gray-100 flex justify-center items-center">
@@ -64,6 +68,11 @@ function App() {
             value={task}
             placeholder="Enter task"
             onChange={(e) => setTask(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                addTask();
+              }
+            }}
             className="border p-3 rounded-lg flex-1"
           />
 
@@ -77,34 +86,37 @@ function App() {
 
         {/* before all tasks list */}
         <div className="flex justify-center gap-3 mt-5">
+          <button
+            onClick={() => setFilter("all")}
+            className="bg-gray-300 px-3 py-1 rounded"
+          >
+            All
+          </button>
 
-        <button
-        onClick={()=>setFilter("all")}
-        className="bg-gray-300 px-3 py-1 rounded"
-        >
+          <button
+            onClick={() => setFilter("active")}
+            className="bg-yellow-300 px-3 py-1 rounded"
+          >
+            Active
+          </button>
 
-        All
+          <button
+            onClick={() => setFilter("completed")}
+            className="bg-green-300 px-3 py-1 rounded"
+          >
+            Completed
+          </button>
+        </div>
 
-        </button>
+        <p className="text-center mt-4">Total Tasks: {filteredTasks.length}</p>
 
-        <button
-        onClick={()=>setFilter("active")}
-        className="bg-yellow-300 px-3 py-1 rounded"
-        >
-
-        Active
-
-        </button>
-
-        <button
-        onClick={()=>setFilter("completed")}
-        className="bg-green-300 px-3 py-1 rounded"
-        >
-
-        Completed
-
-        </button>
-
+        <div className="flex justify-center mt-4">
+          <button
+            onClick={clearCompleted}
+            className="bg-purple-500 text-white px-4 py-2 rounded"
+          >
+            Clear Completed
+          </button>
         </div>
 
         <ul className="mt-6">
