@@ -10,9 +10,41 @@ function App() {
 
     if(task.trim()==="") return;
 
-    setTasks([...tasks, task]);
+    const newTask = {
+
+      text: task,
+
+      completed:false
+
+    };
+
+    setTasks([...tasks,newTask]);
 
     setTask("");
+
+  }
+
+  function deleteTask(index){
+
+    const updatedTasks=tasks.filter(
+
+      (_,i)=>i!==index
+
+    );
+
+    setTasks(updatedTasks);
+
+  }
+
+  function toggleTask(index){
+
+    const updatedTasks=[...tasks];
+
+    updatedTasks[index].completed=
+
+    !updatedTasks[index].completed;
+
+    setTasks(updatedTasks);
 
   }
 
@@ -31,21 +63,47 @@ function App() {
 
       <button onClick={addTask}>
 
-        Add
+      Add
 
       </button>
 
       <ul>
 
-        {tasks.map((item,index)=>(
+      {tasks.map((item,index)=>(
 
-          <li key={index}>
+      <li key={index}>
 
-          {item}
+      <input
+      type="checkbox"
+      checked={item.completed}
+      onChange={()=>toggleTask(index)}
+      />
 
-          </li>
+      <span
+      style={{
+      textDecoration:
+      item.completed
+      ? "line-through"
+      : "none"
+      }}
+      >
 
-        ))}
+      {item.text}
+
+      </span>
+
+      <button
+      onClick={()=>
+      deleteTask(index)}
+      >
+
+      Delete
+
+      </button>
+
+      </li>
+
+      ))}
 
       </ul>
 
