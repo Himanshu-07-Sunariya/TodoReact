@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 
 function App() {
   const [task, setTask] = useState("");
-
+  const [filter,setFilter]=useState("all");
   const [tasks, setTasks] = useState(() => {
     const savedTasks = localStorage.getItem("tasks");
 
@@ -45,6 +45,14 @@ function App() {
     );
   }, [tasks]);
 
+  const filteredTasks=tasks.filter((item)=>{
+    if(filter==="active")
+    return !item.completed;
+    if(filter==="completed")
+    return item.completed;
+    return true;
+  });
+
   return (
     <div className="min-h-screen bg-gray-100 flex justify-center items-center">
       <div className="bg-white p-8 rounded-xl shadow-lg w-[500px]">
@@ -67,8 +75,40 @@ function App() {
           </button>
         </div>
 
+        {/* before all tasks list */}
+        <div className="flex justify-center gap-3 mt-5">
+
+        <button
+        onClick={()=>setFilter("all")}
+        className="bg-gray-300 px-3 py-1 rounded"
+        >
+
+        All
+
+        </button>
+
+        <button
+        onClick={()=>setFilter("active")}
+        className="bg-yellow-300 px-3 py-1 rounded"
+        >
+
+        Active
+
+        </button>
+
+        <button
+        onClick={()=>setFilter("completed")}
+        className="bg-green-300 px-3 py-1 rounded"
+        >
+
+        Completed
+
+        </button>
+
+        </div>
+
         <ul className="mt-6">
-          {tasks.map((item, index) => (
+          {filteredTasks.map((item, index) => (
             <li
               key={index}
               className="flex justify-between items-center p-3 border rounded-lg mb-3"
