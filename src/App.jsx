@@ -58,9 +58,9 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 flex justify-center items-center">
-      <div className="bg-white p-8 rounded-xl shadow-lg w-[500px]">
-        <h1 className="text-3xl font-bold text-center mb-6">Todo App</h1>
+    <div className="min-h-screen bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 flex justify-center items-center">
+      <div className="bg-white/20 backdrop-blur-md p-8 rounded-2xl shadow-xl w-[500px] border border-white/30">
+        <h1 className="text-3xl font-bold text-center mb-6">To-do App</h1>
 
         <div className="flex gap-2">
           <input
