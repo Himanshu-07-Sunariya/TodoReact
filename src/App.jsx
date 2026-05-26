@@ -1,10 +1,22 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 
 function App() {
 
   const [task, setTask] = useState("");
 
-  const [tasks, setTasks] = useState([]);
+  const [tasks,setTasks]=useState(()=>{
+
+    const savedTasks=
+
+    localStorage.getItem("tasks");
+
+    return savedTasks
+
+    ? JSON.parse(savedTasks)
+
+    : [];
+
+  });
 
   function addTask(){
 
@@ -47,6 +59,18 @@ function App() {
     setTasks(updatedTasks);
 
   }
+
+  useEffect(()=>{
+
+    localStorage.setItem(
+
+    "tasks",
+
+    JSON.stringify(tasks)
+
+    );
+
+  },[tasks]);
 
   return (
 
